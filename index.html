@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Moving in questions</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--fg:#17231f;--muted:#566660;--line:#cbd6d1;--a:#0f6b55;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101715;--card:#18221f;--fg:#e7efeb;--muted:#9db0a8;--line:#31423c;--a:#63d3b1;--on:#0b1a15;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:24px 16px}
+h2{font-size:1rem;margin:28px 0 8px}small{color:var(--muted);display:block;margin:6px 0 2px}
+input,select,button,textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{background:var(--a);color:var(--on);border-color:var(--a);font-weight:600}
+input,select{margin-bottom:8px}[hidden]{display:none}
+.other{white-space:pre-wrap;padding:8px 10px;border-left:3px solid var(--line)}
+#status{position:sticky;top:0;background:var(--bg);padding:6px 0;color:var(--muted)}
+</style></head><body><main>
+<h1>Moving in questions</h1>
+<form id="login"><select id="who"><option value="joshua">I am Joshua</option><option value="her">I am her</option></select>
+<input id="pass" type="password" placeholder="Passcode" required><button>Open</button></form>
+<div id="status" role="status"></div><div id="list"></div>
+</main><script>
+const URL_="https://uquzetvqcmowyryhsbya.supabase.co",KEY="sb_publishable_G-XazqgPE9NfIMDfyzMltg_x3vaKSGB";
+const Q=["Why do we want to live together?", "How will we split the rent?", "How will we divide household bills?", "Who will pay for groceries?", "How will we divide housework?", "Who will be responsible for cooking?", "How often will we clean?", "How will we manage our savings?", "Do we have any debts?", "What happens if one loses their job?", "Will we share a bank account?", "How much privacy do we need?", "How often can we invite guests?", "Can friends stay overnight?", "How often can family visit?", "How much alone time do we need?", "What are our sleeping habits?", "How will we manage different schedules?", "How do we handle disagreements?", "How do we apologize?", "How do we handle anger?", "How often will we go on dates?", "How will we maintain intimacy?", "How much time should we spend together?", "How will we maintain our friendships?", "Do we want pets?", "Do we want children?", "What are our marriage expectations?", "How involved will our families be?", "What habits bother us?", "What does a clean home mean to us?", "How will we handle unexpected expenses?", "What are our financial goals?", "Will we have individual savings?", "How will we decorate our home?", "How do we feel about working from home?", "What are our expectations about privacy?", "How will we handle personal boundaries?", "What happens if one wants to move out?", "Whose name will be on the lease?", "How long do we plan to live together?", "How will we handle cultural differences?", "What are our expectations about household responsibilities?", "How will we support each other's careers?", "What happens when we need personal space?", "How do we handle visitors without notice?", "What are our expectations about weekends?", "How will we make important decisions?", "What does a happy home look like to us?", "What would make living together unsuccessful?"];
+const $=i=>document.getElementById(i);let me,pass,built=false;const timers={},dirty={};
+async function rpc(fn,body){const r=await fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).message||r.status);return r.status===204?null:r.json()}
+function build(){const other=me==="joshua"?"Her":"Joshua";Q.forEach((q,i)=>{const n=i+1,h=document.createElement("h2"),a=document.createElement("small"),m=document.createElement("textarea"),b=document.createElement("small"),o=document.createElement("div");h.textContent=n+". "+q;a.textContent="Your answer";m.id="m"+n;m.setAttribute("aria-label",q);b.textContent=other+"'s answer";o.id="o"+n;o.className="other";m.oninput=()=>{dirty[n]=1;$("status").textContent="Typing…";clearTimeout(timers[n]);timers[n]=setTimeout(()=>save(n),800)};$("list").append(h,a,m,b,o)});built=true}
+async function save(n){const t=$("m"+n).value;try{await rpc("movein_save",{p:pass,w:me,n,t});if($("m"+n).value===t)delete dirty[n];$("status").textContent="Saved"}catch(e){$("status").textContent="Not saved, retrying";timers[n]=setTimeout(()=>save(n),4000)}}
+async function load(){const rows=await rpc("movein_get",{p:pass});if(!built)build();Q.forEach((_,i)=>$("o"+(i+1)).textContent="No answer yet");rows.forEach(r=>{if(r.who===me){const m=$("m"+r.q);if(!dirty[r.q]&&document.activeElement!==m)m.value=r.answer}else $("o"+r.q).textContent=r.answer||"No answer yet"})}
+$("login").onsubmit=async e=>{e.preventDefault();me=$("who").value;pass=$("pass").value;try{await load();$("login").hidden=true;setInterval(()=>load().catch(()=>{}),15000)}catch(x){$("status").textContent="Could not open: "+x.message}};
+</script></body></html>
