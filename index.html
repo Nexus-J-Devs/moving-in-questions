@@ -1,27 +1,59 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Moving in questions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--fg:#17231f;--muted:#566660;--line:#cbd6d1;--a:#0f6b55;--on:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101715;--card:#18221f;--fg:#e7efeb;--muted:#9db0a8;--line:#31423c;--a:#63d3b1;--on:#0b1a15;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:24px 16px}
-h2{font-size:1rem;margin:28px 0 8px}small{color:var(--muted);display:block;margin:6px 0 2px}
-input,select,button,textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-button{background:var(--a);color:var(--on);border-color:var(--a);font-weight:600}
-input,select{margin-bottom:8px}[hidden]{display:none}
-.other{white-space:pre-wrap;padding:8px 10px;border-left:3px solid var(--line)}
-#status{position:sticky;top:0;background:var(--bg);padding:6px 0;color:var(--muted)}
+:root{--bg:#f3f1fb;--card:#fff;--fg:#1e1736;--muted:#6a6385;--line:#ddd8ee;--me:#4b3fd6;--onme:#fff;--her:#ffe1ea;--onher:#5c1431;--pink:#f0538a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#140f26;--card:#1f1838;--fg:#f1edff;--muted:#a79fc6;--line:#362c5c;--me:#9d93ff;--onme:#140f26;--her:#46203a;--onher:#ffd7e4;--pink:#ff76a6;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--pink) 22%,transparent),transparent 45%),radial-gradient(circle at 0 20%,color-mix(in srgb,var(--me) 22%,transparent),transparent 45%),var(--bg);min-height:100vh;color:var(--fg);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:28px 16px 60px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,12vw,3.6rem);line-height:1;letter-spacing:-.02em;font-weight:800}
+h1 span{color:var(--pink)}
+.pair{display:flex;margin-bottom:18px}.pair i{width:44px;height:44px;border-radius:50%;background:var(--me)}.pair i+i{background:var(--pink);margin-left:-14px;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.pair i+i{mix-blend-mode:screen}}
+p{color:var(--muted);margin:10px 0 24px}
+input,button,textarea{font:inherit;color:inherit}
+#login,article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px -22px #2a1a66}
+.who{display:flex;gap:8px;margin-bottom:10px}.who label{flex:1}.who input{position:absolute;opacity:0}
+.who span{display:block;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--line);font-weight:700}
+.who input:checked+span{border-color:var(--me);background:var(--me);color:var(--onme)}.who input:focus-visible+span{outline:2px solid var(--pink);outline-offset:2px}
+#pass{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:transparent;margin-bottom:10px}
+#open{width:100%;padding:13px;border:0;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:700}
+#top{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:10px 16px}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.track{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 10px}#fill{height:100%;width:0;background:linear-gradient(90deg,var(--me),var(--pink));transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:500}
+nav button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+section h2{font-size:1.5rem;margin:28px 0 12px}
+article{margin-bottom:14px}
+.n{font:800 .85rem 'Bricolage Grotesque',sans-serif;color:var(--pink)}
+h3{margin:2px 0 12px;font-size:1.08rem;line-height:1.35}
+small{display:block;color:var(--muted);font-size:.78rem;margin:0 0 4px}
+textarea{display:block;width:100%;min-height:52px;field-sizing:content;resize:vertical;padding:12px;border-radius:16px 16px 4px 16px;border:2px solid color-mix(in srgb,var(--me) 45%,transparent);background:transparent}
+textarea:focus{outline:0;border-color:var(--me)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.them{margin-top:12px;margin-right:24px}.other{white-space:pre-wrap;overflow-wrap:anywhere;padding:11px 14px;border-radius:16px 16px 16px 4px;background:var(--her);color:var(--onher)}
+.other.none{opacity:.55;font-style:italic}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
-<h1>Moving in questions</h1>
-<form id="login"><select id="who"><option value="joshua">I am Joshua</option><option value="her">I am her</option></select>
-<input id="pass" type="password" placeholder="Passcode" required><button>Open</button></form>
-<div id="status" role="status"></div><div id="list"></div>
+<header id="hero"><div class="pair" aria-hidden="true"><i></i><i></i></div><h1>Moving in<br><span>questions</span></h1><p>50 questions, two honest people.</p></header>
+<form id="login"><div class="who"><label><input type="radio" name="who" value="joshua" checked><span>I am Joshua</span></label><label><input type="radio" name="who" value="her"><span>I am her</span></label></div>
+<input id="pass" type="password" placeholder="Passcode" aria-label="Passcode" required><button id="open">Open</button></form>
+<div id="top" hidden><div class="meta"><span id="count"></span><span id="status" role="status"></span></div><div class="track"><div id="fill"></div></div><nav id="tabs"></nav></div>
+<p id="error" role="alert"></p><div id="list"></div>
 </main><script>
 const URL_="https://uquzetvqcmowyryhsbya.supabase.co",KEY="sb_publishable_G-XazqgPE9NfIMDfyzMltg_x3vaKSGB";
-const Q=["Why do we want to live together?", "How will we split the rent?", "How will we divide household bills?", "Who will pay for groceries?", "How will we divide housework?", "Who will be responsible for cooking?", "How often will we clean?", "How will we manage our savings?", "Do we have any debts?", "What happens if one loses their job?", "Will we share a bank account?", "How much privacy do we need?", "How often can we invite guests?", "Can friends stay overnight?", "How often can family visit?", "How much alone time do we need?", "What are our sleeping habits?", "How will we manage different schedules?", "How do we handle disagreements?", "How do we apologize?", "How do we handle anger?", "How often will we go on dates?", "How will we maintain intimacy?", "How much time should we spend together?", "How will we maintain our friendships?", "Do we want pets?", "Do we want children?", "What are our marriage expectations?", "How involved will our families be?", "What habits bother us?", "What does a clean home mean to us?", "How will we handle unexpected expenses?", "What are our financial goals?", "Will we have individual savings?", "How will we decorate our home?", "How do we feel about working from home?", "What are our expectations about privacy?", "How will we handle personal boundaries?", "What happens if one wants to move out?", "Whose name will be on the lease?", "How long do we plan to live together?", "How will we handle cultural differences?", "What are our expectations about household responsibilities?", "How will we support each other's careers?", "What happens when we need personal space?", "How do we handle visitors without notice?", "What are our expectations about weekends?", "How will we make important decisions?", "What does a happy home look like to us?", "What would make living together unsuccessful?"];
-const $=i=>document.getElementById(i);let me,pass,built=false;const timers={},dirty={};
+const Q=["Why do we want to live together?","How will we split the rent?","How will we divide household bills?","Who will pay for groceries?","How will we divide housework?","Who will be responsible for cooking?","How often will we clean?","How will we manage our savings?","Do we have any debts?","What happens if one loses their job?","Will we share a bank account?","How much privacy do we need?","How often can we invite guests?","Can friends stay overnight?","How often can family visit?","How much alone time do we need?","What are our sleeping habits?","How will we manage different schedules?","How do we handle disagreements?","How do we apologize?","How do we handle anger?","How often will we go on dates?","How will we maintain intimacy?","How much time should we spend together?","How will we maintain our friendships?","Do we want pets?","Do we want children?","What are our marriage expectations?","How involved will our families be?","What habits bother us?","What does a clean home mean to us?","How will we handle unexpected expenses?","What are our financial goals?","Will we have individual savings?","How will we decorate our home?","How do we feel about working from home?","What are our expectations about privacy?","How will we handle personal boundaries?","What happens if one wants to move out?","Whose name will be on the lease?","How long do we plan to live together?","How will we handle cultural differences?","What are our expectations about household responsibilities?","How will we support each other's careers?","What happens when we need personal space?","How do we handle visitors without notice?","What are our expectations about weekends?","How will we make important decisions?","What does a happy home look like to us?","What would make living together unsuccessful?"];
+const GROUPS=[["Us",[1,17,18,19,20,21,22,23,24,25,30,47]],["Money",[2,3,4,8,9,10,11,32,33,34]],["Home",[5,6,7,31,35,36,43,49]],["Space",[12,13,14,15,16,37,38,45,46]],["Future",[26,27,28,29,39,40,41,42,44,48,50]]];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+let me,pass,built=false;const timers={},dirty={};
 async function rpc(fn,body){const r=await fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).message||r.status);return r.status===204?null:r.json()}
-function build(){const other=me==="joshua"?"Her":"Joshua";Q.forEach((q,i)=>{const n=i+1,h=document.createElement("h2"),a=document.createElement("small"),m=document.createElement("textarea"),b=document.createElement("small"),o=document.createElement("div");h.textContent=n+". "+q;a.textContent="Your answer";m.id="m"+n;m.setAttribute("aria-label",q);b.textContent=other+"'s answer";o.id="o"+n;o.className="other";m.oninput=()=>{dirty[n]=1;$("status").textContent="Typing…";clearTimeout(timers[n]);timers[n]=setTimeout(()=>save(n),800)};$("list").append(h,a,m,b,o)});built=true}
-async function save(n){const t=$("m"+n).value;try{await rpc("movein_save",{p:pass,w:me,n,t});if($("m"+n).value===t)delete dirty[n];$("status").textContent="Saved"}catch(e){$("status").textContent="Not saved, retrying";timers[n]=setTimeout(()=>save(n),4000)}}
-async function load(){const rows=await rpc("movein_get",{p:pass});if(!built)build();Q.forEach((_,i)=>$("o"+(i+1)).textContent="No answer yet");rows.forEach(r=>{if(r.who===me){const m=$("m"+r.q);if(!dirty[r.q]&&document.activeElement!==m)m.value=r.answer}else $("o"+r.q).textContent=r.answer||"No answer yet"})}
-$("login").onsubmit=async e=>{e.preventDefault();me=$("who").value;pass=$("pass").value;try{await load();$("login").hidden=true;setInterval(()=>load().catch(()=>{}),15000)}catch(x){$("status").textContent="Could not open: "+x.message}};
+function progress(){const done=Q.filter((_,i)=>$("m"+(i+1)).value.trim()).length;$("count").textContent=done+" of 50 answered";$("fill").style.width=done*2+"%"}
+function build(){const other=me==="joshua"?"Her":"Joshua";
+GROUPS.forEach(([name,ids])=>{const s=el("section");s.dataset.g=name;s.append(el("h2","",name));ids.forEach(n=>{const c=el("article"),m=el("textarea"),t=el("div","them"),o=el("div","other");m.id="m"+n;m.placeholder="Your answer";m.setAttribute("aria-label",Q[n-1]);o.id="o"+n;m.oninput=()=>{dirty[n]=1;progress();$("status").textContent="Typing…";clearTimeout(timers[n]);timers[n]=setTimeout(()=>save(n),800)};t.append(el("small","",other),o);c.append(el("span","n","Question "+n),el("h3","",Q[n-1]),m,t);s.append(c)});$("list").append(s)});
+["All",...GROUPS.map(g=>g[0])].forEach(name=>{const b=el("button","",name);b.type="button";b.setAttribute("aria-pressed",name==="All");b.onclick=()=>{[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("section").forEach(s=>s.hidden=name!=="All"&&s.dataset.g!==name);$("list").scrollIntoView();scrollBy(0,-$("top").offsetHeight)};$("tabs").append(b)});built=true}
+async function save(n){const t=$("m"+n).value;try{await rpc("movein_save",{p:pass,w:me,n,t});if($("m"+n).value===t)delete dirty[n];$("status").textContent="Saved ✓"}catch(e){$("status").textContent="Not saved, retrying";timers[n]=setTimeout(()=>save(n),4000)}}
+async function load(){const rows=await rpc("movein_get",{p:pass});if(!built)build();const theirs={};rows.forEach(r=>{if(r.who===me){const m=$("m"+r.q);if(!dirty[r.q]&&document.activeElement!==m)m.value=r.answer}else theirs[r.q]=r.answer});Q.forEach((_,i)=>{const o=$("o"+(i+1)),a=theirs[i+1];o.textContent=a||"No answer yet";o.classList.toggle("none",!a)});progress()}
+$("login").onsubmit=async e=>{e.preventDefault();me=new FormData(e.target).get("who");pass=$("pass").value.trim();$("error").textContent="";$("open").textContent="Opening…";try{await load();$("login").hidden=true;$("top").hidden=false;setInterval(()=>load().catch(()=>{}),15000)}catch(x){$("error").textContent="Could not open: "+x.message;$("open").textContent="Open"}};
 </script></body></html>
